@@ -232,7 +232,7 @@
     const i=input.indexOf("|");
     if(i<0||input.indexOf("|",i+1)!==-1)fail("invalid-arguments");
     const url=input.slice(0,i).trim(), group=input.slice(i+1).trim();
-    if(!url)return null;
+    if(!url||url==="unset")return null;
     // No credentials through another service. HTTPS only, no userinfo, no fragment, no redirects.
     if(url.length>4096||!/^(?:https:\/\/)(?:[A-Za-z0-9.-]+|\[[A-Fa-f0-9:]+\])(?::[0-9]{1,5})?(?:[/?][^\s"#|\\,<>\x00-\x1f]*)?$/i.test(url))fail("invalid-url");
     return {url,spec:groupSpec(group)};

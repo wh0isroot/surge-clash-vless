@@ -1,5 +1,6 @@
 const assert=require("node:assert/strict"), vm=require("node:vm"), test=require("node:test");
 const SOURCE=require("node:fs").readFileSync(require("node:path").join(__dirname,"../surge-clash-vless.js"),"utf8");
+const MODULE=require("node:fs").readFileSync(require("node:path").join(__dirname,"../surge-clash-vless.sgmodule"),"utf8");
 const UUID="00000000-0000-4000-8000-000000000001";
 const URL="https://subscription.example.invalid/list?token=synthetic-fixture";
 const group="Clash VLESS", specPrefix="CVLESS-636c61736820766c657373-";
@@ -82,7 +83,7 @@ test("actual bundled entrypoint initializes two sections with CAS and no secrets
  assert.match(h3.state.Proxy.content,/replacement\.example\.invalid/);assert.doesNotMatch(h3.state.Proxy.content,/node\.example\.invalid/);
 });
 test("blank, automatic, read-only, collision, malformed subscription all no writes",async()=>{
- for(const config of [{input:"|"+group},{trigger:"auto-interval"},{trigger:"http-api"},{editable:false},{groups:groupInitial+group+" = select, Existing"},{proxy:proxyInitial+specPrefix+"foreign = http, x.example.invalid, 80"},{body:"proxies: [\n"},{body:"proxies: []"},{redirect:true},{mutateGroup:true},{failProxy:true}]){
+ for(const config of [{input:"|"+group},{input:"unset|"+group},{trigger:"auto-interval"},{trigger:"http-api"},{editable:false},{groups:groupInitial+group+" = select, Existing"},{proxy:proxyInitial+specPrefix+"foreign = http, x.example.invalid, 80"},{body:"proxies: [\n"},{body:"proxies: []"},{redirect:true},{mutateGroup:true},{failProxy:true}]){
    const h=harness(config),r=await h.promise;
    assert.equal(h.writes,0);assert.doesNotMatch(JSON.stringify(r),/private fixture data|example\.invalid|synthetic-fixture/);
  }
@@ -107,4 +108,18 @@ test("actual Surge 6.13 section metadata, documented name alias and identity con
  for(const metadata of ["conflict","missing"]){
    const h=harness({metadata}); assert.equal((await h.promise).style,"error"); assert.equal(h.writes,0); assert.equal(h.fetches,0);
  }
+});
+
+test("module header has valid non-empty defaults and unset is inert",async()=>{
+ const header=MODULE.split(/\r?\n/).find(l=>l.startsWith("#!arguments="));
+ assert.ok(header);
+ const fields=header.slice("#!arguments=".length).split(",");
+ assert.deepEqual(fields,["url:unset","group:Clash VLESS"]);
+ assert.ok(fields.every(f=>/^[A-Za-z0-9_]+:[^,\r\n]+$/.test(f)));
+ assert.match(MODULE, /^#!version=1\.0\.1$/m);
+ assert.match(MODULE, /\/v1\.0\.1\/surge-clash-vless\.js/);
+ const h=harness({input:"unset|"+group});
+ assert.equal((await h.promise).style,"info");assert.equal(h.fetches,0);assert.equal(h.writes,0);assert.equal(h.calls.length,0);
+ const blank=harness({input:"|"+group});
+ assert.equal((await blank.promise).style,"info");assert.equal(blank.fetches,0);assert.equal(blank.writes,0);assert.equal(blank.calls.length,0);
 });

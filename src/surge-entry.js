@@ -46,7 +46,7 @@
    }
    try{
      const result=await root.ClashVless.sync(typeof $argument==="string"?$argument:"|Clash VLESS",{read,write,fetch:fetchYaml},root.jsyaml);
-     if(result.status==="not-configured"){panel("info","请先在模块参数填写 HTTPS 订阅 URL；留空不执行。");return;}
+     if(result.status==="not-configured"){panel("info","请先在模块参数填写 HTTPS 订阅 URL；留空或 unset 不执行。");return;}
      const details="已转换 "+result.count+"；非 VLESS "+result.ignored+"；重复 "+result.duplicates+"；不兼容 "+result.rejected;
      if(result.status==="partial-group-not-created"){panel("alert","节点已写入，策略组创建未确认。请确认当前配置可编辑后手动再刷新。"+details);return;}
      const reasons=Object.entries(result.errors).map(([k,v])=>k+": "+v).join("；");

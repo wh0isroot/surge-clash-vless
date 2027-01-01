@@ -7,8 +7,8 @@
 要求 Surge iOS 6.1 / Mac 6.13 或更新版本（Core 6013000）。需要当前本地**可编辑**配置，已经存在 `[Proxy]` 与 `[Proxy Group]` 两个分段。托管、企业或远程引入的只读分段不能使用本模块写入，模块不会尝试绕过。如果当前使用只读托管配置，请先通过 Surge 自身功能切换到你有权编辑的本地配置。
 
 1. 在 Surge 模块管理中安装下面的版本固定链接：
-   `https://raw.githubusercontent.com/wh0isroot/surge-clash-vless/v1.0.0/surge-clash-vless.sgmodule`
-2. 打开模块参数，在本地填写 `url`（HTTPS Clash YAML 订阅）及可选 `group`（默认 `Clash VLESS`）。URL 留空时完全不执行；不要把你的订阅地址发到 Issue 或公开仓库。
+   `https://raw.githubusercontent.com/wh0isroot/surge-clash-vless/v1.0.1/surge-clash-vless.sgmodule`
+2. 打开模块参数，在本地填写 `url`（HTTPS Clash YAML 订阅）及可选 `group`（默认 `Clash VLESS`）。URL 默认为 unset，留空或保留 unset 时完全不执行；不要把你的订阅地址发到 Issue 或公开仓库。
 3. 在策略选择页（iOS）或菜单栏 Panels（Mac）点击 **Clash VLESS** 面板的刷新按钮，手动同步。首次会创建导入节点及专用选择组，后续只更新自己的节点。也支持显式 Shortcuts/脚本编辑器调用。不会更改规则、当前选中的策略或全局代理模式。
 4. 可见结果包括同步数量、非 VLESS 忽略数、重复数及不兼容原因（仅分类和数量）。没有可兼容节点、下载失败或检查失败时，保留原有节点。
 

@@ -1,12 +1,12 @@
 #!name=Clash VLESS 本地订阅
-#!desc=仅转换 VLESS，在当前可编辑配置中建立专用策略组。点击面板刷新才执行；订阅地址留空不执行。
-#!version=1.0.0
+#!desc=仅转换 VLESS，在当前可编辑配置中建立专用策略组。点击面板刷新才执行；订阅地址留空或 unset 不执行。
+#!version=1.0.1
 #!requirement=CORE_VERSION>=6013000
-#!arguments=url:,group:Clash VLESS
-#!arguments-desc=填写 HTTPS Clash YAML 订阅地址（仅本机保存）；策略组名默认 Clash VLESS。留空不执行。
+#!arguments=url:unset,group:Clash VLESS
+#!arguments-desc=填写 HTTPS Clash YAML 订阅地址（仅本机保存）；策略组名默认 Clash VLESS。留空或 unset 不执行。
 
 [Script]
-clash-vless-local = type=generic, script-path=https://raw.githubusercontent.com/wh0isroot/surge-clash-vless/v1.0.0/surge-clash-vless.js, timeout=60, argument="{{{url}}}|{{{group}}}"
+clash-vless-local = type=generic, script-path=https://raw.githubusercontent.com/wh0isroot/surge-clash-vless/v1.0.1/surge-clash-vless.js, timeout=60, argument="{{{url}}}|{{{group}}}"
 
 [Panel]
 clash-vless-local = title="Clash VLESS", content="点击刷新以同步；不自动下载", style=info, script-name=clash-vless-local
